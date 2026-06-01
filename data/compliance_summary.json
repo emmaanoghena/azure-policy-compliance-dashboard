@@ -1,0 +1,1423 @@
+{
+  "generated_at": "2026-05-31T00:00:00Z",
+  "kpis": {
+    "total_evaluated": 3814,
+    "total_compliant": 2786,
+    "total_non_compliant": 937,
+    "total_exempt": 91,
+    "overall_compliance_rate": 73.05,
+    "overdue_findings": 47,
+    "risk_score": 4727,
+    "risk_pct": 12.4
+  },
+  "by_subscription": [
+    {
+      "subscription": "Development - Engineering",
+      "total": 781,
+      "compliant": 528,
+      "non_compliant": 242,
+      "exempt": 11,
+      "compliance_rate": 67.61,
+      "severity_breakdown": {
+        "Critical": 45,
+        "High": 123,
+        "Medium": 60,
+        "Low": 14
+      }
+    },
+    {
+      "subscription": "Staging - HR Systems",
+      "total": 772,
+      "compliant": 544,
+      "non_compliant": 210,
+      "exempt": 18,
+      "compliance_rate": 70.47,
+      "severity_breakdown": {
+        "Critical": 43,
+        "High": 100,
+        "Medium": 58,
+        "Low": 9
+      }
+    },
+    {
+      "subscription": "Production - Marketing",
+      "total": 742,
+      "compliant": 540,
+      "non_compliant": 183,
+      "exempt": 19,
+      "compliance_rate": 72.78,
+      "severity_breakdown": {
+        "Critical": 42,
+        "High": 79,
+        "Medium": 52,
+        "Low": 10
+      }
+    },
+    {
+      "subscription": "Production - Operations",
+      "total": 778,
+      "compliant": 601,
+      "non_compliant": 155,
+      "exempt": 22,
+      "compliance_rate": 77.25,
+      "severity_breakdown": {
+        "Critical": 37,
+        "High": 70,
+        "Medium": 41,
+        "Low": 7
+      }
+    },
+    {
+      "subscription": "Production - Finance",
+      "total": 741,
+      "compliant": 573,
+      "non_compliant": 147,
+      "exempt": 21,
+      "compliance_rate": 77.33,
+      "severity_breakdown": {
+        "Critical": 29,
+        "High": 73,
+        "Medium": 35,
+        "Low": 10
+      }
+    }
+  ],
+  "by_category": [
+    {
+      "category": "IAM",
+      "total": 630,
+      "compliant": 443,
+      "non_compliant": 170,
+      "compliance_rate": 70.32,
+      "severity_breakdown": {
+        "Critical": 45,
+        "High": 89,
+        "Medium": 36,
+        "Low": 0
+      }
+    },
+    {
+      "category": "Data Protection",
+      "total": 654,
+      "compliant": 470,
+      "non_compliant": 169,
+      "compliance_rate": 71.87,
+      "severity_breakdown": {
+        "Critical": 50,
+        "High": 83,
+        "Medium": 36,
+        "Low": 0
+      }
+    },
+    {
+      "category": "Monitoring",
+      "total": 646,
+      "compliant": 469,
+      "non_compliant": 162,
+      "compliance_rate": 72.6,
+      "severity_breakdown": {
+        "Critical": 0,
+        "High": 69,
+        "Medium": 71,
+        "Low": 22
+      }
+    },
+    {
+      "category": "Storage",
+      "total": 626,
+      "compliant": 458,
+      "non_compliant": 155,
+      "compliance_rate": 73.16,
+      "severity_breakdown": {
+        "Critical": 19,
+        "High": 87,
+        "Medium": 36,
+        "Low": 13
+      }
+    },
+    {
+      "category": "Compute",
+      "total": 644,
+      "compliant": 477,
+      "non_compliant": 151,
+      "compliance_rate": 74.07,
+      "severity_breakdown": {
+        "Critical": 47,
+        "High": 55,
+        "Medium": 34,
+        "Low": 15
+      }
+    },
+    {
+      "category": "Networking",
+      "total": 614,
+      "compliant": 469,
+      "non_compliant": 130,
+      "compliance_rate": 76.38,
+      "severity_breakdown": {
+        "Critical": 35,
+        "High": 62,
+        "Medium": 33,
+        "Low": 0
+      }
+    }
+  ],
+  "by_framework": [
+    {
+      "framework": "NIST SP 800-53",
+      "total": 953,
+      "compliant": 678,
+      "non_compliant": 250,
+      "compliance_rate": 71.14
+    },
+    {
+      "framework": "ISO 27001:2022",
+      "total": 958,
+      "compliant": 690,
+      "non_compliant": 238,
+      "compliance_rate": 72.03
+    },
+    {
+      "framework": "CIS Azure Benchmark v2.0",
+      "total": 956,
+      "compliant": 697,
+      "non_compliant": 238,
+      "compliance_rate": 72.91
+    },
+    {
+      "framework": "Azure Security Benchmark v3",
+      "total": 947,
+      "compliant": 721,
+      "non_compliant": 211,
+      "compliance_rate": 76.14
+    }
+  ],
+  "framework_subscription_matrix": {
+    "Azure Security Benchmark v3": {
+      "Development - Engineering": 68.5,
+      "Production - Finance": 80.68,
+      "Production - Marketing": 79.35,
+      "Production - Operations": 74.23,
+      "Staging - HR Systems": 78.76
+    },
+    "CIS Azure Benchmark v2.0": {
+      "Development - Engineering": 67.8,
+      "Production - Finance": 76.09,
+      "Production - Marketing": 71.67,
+      "Production - Operations": 79.4,
+      "Staging - HR Systems": 69.68
+    },
+    "ISO 27001:2022": {
+      "Development - Engineering": 67.58,
+      "Production - Finance": 76.5,
+      "Production - Marketing": 70.47,
+      "Production - Operations": 74.37,
+      "Staging - HR Systems": 71.14
+    },
+    "NIST SP 800-53": {
+      "Development - Engineering": 66.49,
+      "Production - Finance": 76.26,
+      "Production - Marketing": 69.73,
+      "Production - Operations": 81.18,
+      "Staging - HR Systems": 62.11
+    }
+  },
+  "severity_distribution": {
+    "Critical": 196,
+    "High": 445,
+    "Medium": 246,
+    "Low": 50
+  },
+  "top_non_compliant_policies": [
+    {
+      "policy": "Ensure VM OS disk encryption is enabled",
+      "severity": "Critical",
+      "category": "Compute",
+      "framework": "CIS Azure Benchmark v2.0",
+      "affected_resources": 9,
+      "assigned_owner": "IAM Team",
+      "remediation_due": "2026-05-30",
+      "days_overdue": 1
+    },
+    {
+      "policy": "Audit accounts with owner permissions on subscriptions",
+      "severity": "Critical",
+      "category": "IAM",
+      "framework": "CIS Azure Benchmark v2.0",
+      "affected_resources": 8,
+      "assigned_owner": "Network Team",
+      "remediation_due": "2026-05-29",
+      "days_overdue": 2
+    },
+    {
+      "policy": "Ensure TDE is enabled on SQL databases",
+      "severity": "Critical",
+      "category": "Data Protection",
+      "framework": "CIS Azure Benchmark v2.0",
+      "affected_resources": 8,
+      "assigned_owner": "IAM Team",
+      "remediation_due": "2026-06-03",
+      "days_overdue": 0
+    },
+    {
+      "policy": "Ensure TDE is enabled on SQL databases",
+      "severity": "Critical",
+      "category": "Data Protection",
+      "framework": "NIST SP 800-53",
+      "affected_resources": 8,
+      "assigned_owner": "IAM Team",
+      "remediation_due": "2026-05-28",
+      "days_overdue": 3
+    },
+    {
+      "policy": "Ensure VM OS disk encryption is enabled",
+      "severity": "Critical",
+      "category": "Compute",
+      "framework": "ISO 27001:2022",
+      "affected_resources": 8,
+      "assigned_owner": "HR Systems Team",
+      "remediation_due": "2026-05-31",
+      "days_overdue": 0
+    },
+    {
+      "policy": "Ensure endpoint protection is installed on VMs",
+      "severity": "Critical",
+      "category": "Compute",
+      "framework": "NIST SP 800-53",
+      "affected_resources": 8,
+      "assigned_owner": "HR Systems Team",
+      "remediation_due": "2026-06-01",
+      "days_overdue": 0
+    },
+    {
+      "policy": "Audit accounts with owner permissions on subscriptions",
+      "severity": "Critical",
+      "category": "IAM",
+      "framework": "NIST SP 800-53",
+      "affected_resources": 7,
+      "assigned_owner": "Cloud Ops Team",
+      "remediation_due": "2026-06-03",
+      "days_overdue": 0
+    },
+    {
+      "policy": "Ensure TDE is enabled on SQL databases",
+      "severity": "Critical",
+      "category": "Data Protection",
+      "framework": "Azure Security Benchmark v3",
+      "affected_resources": 7,
+      "assigned_owner": "Data Platform Team",
+      "remediation_due": "2026-06-02",
+      "days_overdue": 0
+    },
+    {
+      "policy": "Ensure storage account public access is disabled",
+      "severity": "Critical",
+      "category": "Storage",
+      "framework": "CIS Azure Benchmark v2.0",
+      "affected_resources": 7,
+      "assigned_owner": "DevOps - Engineering",
+      "remediation_due": "2026-05-28",
+      "days_overdue": 3
+    },
+    {
+      "policy": "Enable Transparent Data Encryption on SQL databases",
+      "severity": "Critical",
+      "category": "Data Protection",
+      "framework": "CIS Azure Benchmark v2.0",
+      "affected_resources": 6,
+      "assigned_owner": "Security Team",
+      "remediation_due": "2026-06-07",
+      "days_overdue": 0
+    }
+  ],
+  "remediation_aging": {
+    "on_track": 890,
+    "1_7_days": 47,
+    "8_30_days": 0,
+    "31_plus_days": 0
+  },
+  "trend_90d": [
+    {
+      "date": "2026-03-03",
+      "subscriptions": {
+        "Development - Engineering": 60.5,
+        "Staging - HR Systems": 66.0,
+        "Production - Marketing": 70.5,
+        "Production - Operations": 71.7,
+        "Production - Finance": 78.1
+      }
+    },
+    {
+      "date": "2026-03-04",
+      "subscriptions": {
+        "Development - Engineering": 60.7,
+        "Staging - HR Systems": 65.7,
+        "Production - Marketing": 70.1,
+        "Production - Operations": 71.7,
+        "Production - Finance": 77.8
+      }
+    },
+    {
+      "date": "2026-03-05",
+      "subscriptions": {
+        "Development - Engineering": 59.9,
+        "Staging - HR Systems": 65.9,
+        "Production - Marketing": 69.8,
+        "Production - Operations": 74.1,
+        "Production - Finance": 76.9
+      }
+    },
+    {
+      "date": "2026-03-06",
+      "subscriptions": {
+        "Development - Engineering": 60.4,
+        "Staging - HR Systems": 67.5,
+        "Production - Marketing": 71.4,
+        "Production - Operations": 73.4,
+        "Production - Finance": 77.7
+      }
+    },
+    {
+      "date": "2026-03-07",
+      "subscriptions": {
+        "Development - Engineering": 62.7,
+        "Staging - HR Systems": 65.8,
+        "Production - Marketing": 71.2,
+        "Production - Operations": 72.6,
+        "Production - Finance": 76.9
+      }
+    },
+    {
+      "date": "2026-03-08",
+      "subscriptions": {
+        "Development - Engineering": 60.2,
+        "Staging - HR Systems": 66.6,
+        "Production - Marketing": 71.1,
+        "Production - Operations": 72.3,
+        "Production - Finance": 78.2
+      }
+    },
+    {
+      "date": "2026-03-09",
+      "subscriptions": {
+        "Development - Engineering": 61.9,
+        "Staging - HR Systems": 66.9,
+        "Production - Marketing": 70.3,
+        "Production - Operations": 72.0,
+        "Production - Finance": 76.6
+      }
+    },
+    {
+      "date": "2026-03-10",
+      "subscriptions": {
+        "Development - Engineering": 60.6,
+        "Staging - HR Systems": 67.8,
+        "Production - Marketing": 70.0,
+        "Production - Operations": 72.8,
+        "Production - Finance": 78.2
+      }
+    },
+    {
+      "date": "2026-03-11",
+      "subscriptions": {
+        "Development - Engineering": 61.5,
+        "Staging - HR Systems": 66.7,
+        "Production - Marketing": 71.1,
+        "Production - Operations": 74.0,
+        "Production - Finance": 77.2
+      }
+    },
+    {
+      "date": "2026-03-12",
+      "subscriptions": {
+        "Development - Engineering": 61.9,
+        "Staging - HR Systems": 67.4,
+        "Production - Marketing": 71.4,
+        "Production - Operations": 74.1,
+        "Production - Finance": 77.3
+      }
+    },
+    {
+      "date": "2026-03-13",
+      "subscriptions": {
+        "Development - Engineering": 63.2,
+        "Staging - HR Systems": 66.2,
+        "Production - Marketing": 70.1,
+        "Production - Operations": 74.2,
+        "Production - Finance": 76.9
+      }
+    },
+    {
+      "date": "2026-03-14",
+      "subscriptions": {
+        "Development - Engineering": 61.8,
+        "Staging - HR Systems": 66.0,
+        "Production - Marketing": 70.8,
+        "Production - Operations": 74.3,
+        "Production - Finance": 78.1
+      }
+    },
+    {
+      "date": "2026-03-15",
+      "subscriptions": {
+        "Development - Engineering": 63.0,
+        "Staging - HR Systems": 66.9,
+        "Production - Marketing": 71.0,
+        "Production - Operations": 73.9,
+        "Production - Finance": 78.1
+      }
+    },
+    {
+      "date": "2026-03-16",
+      "subscriptions": {
+        "Development - Engineering": 61.8,
+        "Staging - HR Systems": 68.5,
+        "Production - Marketing": 71.7,
+        "Production - Operations": 73.5,
+        "Production - Finance": 78.4
+      }
+    },
+    {
+      "date": "2026-03-17",
+      "subscriptions": {
+        "Development - Engineering": 60.7,
+        "Staging - HR Systems": 68.2,
+        "Production - Marketing": 70.9,
+        "Production - Operations": 75.1,
+        "Production - Finance": 78.9
+      }
+    },
+    {
+      "date": "2026-03-18",
+      "subscriptions": {
+        "Development - Engineering": 61.5,
+        "Staging - HR Systems": 67.2,
+        "Production - Marketing": 71.0,
+        "Production - Operations": 72.3,
+        "Production - Finance": 77.8
+      }
+    },
+    {
+      "date": "2026-03-19",
+      "subscriptions": {
+        "Development - Engineering": 61.2,
+        "Staging - HR Systems": 66.5,
+        "Production - Marketing": 69.2,
+        "Production - Operations": 74.6,
+        "Production - Finance": 76.8
+      }
+    },
+    {
+      "date": "2026-03-20",
+      "subscriptions": {
+        "Development - Engineering": 61.5,
+        "Staging - HR Systems": 67.3,
+        "Production - Marketing": 71.6,
+        "Production - Operations": 72.6,
+        "Production - Finance": 77.7
+      }
+    },
+    {
+      "date": "2026-03-21",
+      "subscriptions": {
+        "Development - Engineering": 62.5,
+        "Staging - HR Systems": 68.9,
+        "Production - Marketing": 71.5,
+        "Production - Operations": 75.0,
+        "Production - Finance": 77.2
+      }
+    },
+    {
+      "date": "2026-03-22",
+      "subscriptions": {
+        "Development - Engineering": 62.2,
+        "Staging - HR Systems": 67.3,
+        "Production - Marketing": 71.7,
+        "Production - Operations": 75.3,
+        "Production - Finance": 76.8
+      }
+    },
+    {
+      "date": "2026-03-23",
+      "subscriptions": {
+        "Development - Engineering": 61.5,
+        "Staging - HR Systems": 67.0,
+        "Production - Marketing": 69.8,
+        "Production - Operations": 73.9,
+        "Production - Finance": 78.1
+      }
+    },
+    {
+      "date": "2026-03-24",
+      "subscriptions": {
+        "Development - Engineering": 61.8,
+        "Staging - HR Systems": 66.3,
+        "Production - Marketing": 70.4,
+        "Production - Operations": 73.6,
+        "Production - Finance": 78.0
+      }
+    },
+    {
+      "date": "2026-03-25",
+      "subscriptions": {
+        "Development - Engineering": 64.0,
+        "Staging - HR Systems": 68.4,
+        "Production - Marketing": 70.7,
+        "Production - Operations": 74.4,
+        "Production - Finance": 78.4
+      }
+    },
+    {
+      "date": "2026-03-26",
+      "subscriptions": {
+        "Development - Engineering": 61.4,
+        "Staging - HR Systems": 69.1,
+        "Production - Marketing": 71.6,
+        "Production - Operations": 75.2,
+        "Production - Finance": 78.7
+      }
+    },
+    {
+      "date": "2026-03-27",
+      "subscriptions": {
+        "Development - Engineering": 62.5,
+        "Staging - HR Systems": 67.6,
+        "Production - Marketing": 69.6,
+        "Production - Operations": 74.5,
+        "Production - Finance": 76.5
+      }
+    },
+    {
+      "date": "2026-03-28",
+      "subscriptions": {
+        "Development - Engineering": 61.6,
+        "Staging - HR Systems": 67.1,
+        "Production - Marketing": 69.8,
+        "Production - Operations": 73.7,
+        "Production - Finance": 76.5
+      }
+    },
+    {
+      "date": "2026-03-29",
+      "subscriptions": {
+        "Development - Engineering": 61.4,
+        "Staging - HR Systems": 67.0,
+        "Production - Marketing": 69.6,
+        "Production - Operations": 73.8,
+        "Production - Finance": 76.4
+      }
+    },
+    {
+      "date": "2026-03-30",
+      "subscriptions": {
+        "Development - Engineering": 64.1,
+        "Staging - HR Systems": 68.4,
+        "Production - Marketing": 69.8,
+        "Production - Operations": 73.5,
+        "Production - Finance": 77.3
+      }
+    },
+    {
+      "date": "2026-03-31",
+      "subscriptions": {
+        "Development - Engineering": 62.7,
+        "Staging - HR Systems": 67.0,
+        "Production - Marketing": 71.9,
+        "Production - Operations": 75.8,
+        "Production - Finance": 77.7
+      }
+    },
+    {
+      "date": "2026-04-01",
+      "subscriptions": {
+        "Development - Engineering": 63.1,
+        "Staging - HR Systems": 66.9,
+        "Production - Marketing": 69.7,
+        "Production - Operations": 73.9,
+        "Production - Finance": 77.1
+      }
+    },
+    {
+      "date": "2026-04-02",
+      "subscriptions": {
+        "Development - Engineering": 64.2,
+        "Staging - HR Systems": 67.2,
+        "Production - Marketing": 69.5,
+        "Production - Operations": 75.8,
+        "Production - Finance": 77.9
+      }
+    },
+    {
+      "date": "2026-04-03",
+      "subscriptions": {
+        "Development - Engineering": 62.2,
+        "Staging - HR Systems": 68.3,
+        "Production - Marketing": 69.5,
+        "Production - Operations": 74.6,
+        "Production - Finance": 79.2
+      }
+    },
+    {
+      "date": "2026-04-04",
+      "subscriptions": {
+        "Development - Engineering": 64.5,
+        "Staging - HR Systems": 68.8,
+        "Production - Marketing": 70.3,
+        "Production - Operations": 74.1,
+        "Production - Finance": 76.8
+      }
+    },
+    {
+      "date": "2026-04-05",
+      "subscriptions": {
+        "Development - Engineering": 64.3,
+        "Staging - HR Systems": 68.4,
+        "Production - Marketing": 71.9,
+        "Production - Operations": 74.1,
+        "Production - Finance": 76.9
+      }
+    },
+    {
+      "date": "2026-04-06",
+      "subscriptions": {
+        "Development - Engineering": 64.5,
+        "Staging - HR Systems": 69.8,
+        "Production - Marketing": 72.1,
+        "Production - Operations": 75.5,
+        "Production - Finance": 78.7
+      }
+    },
+    {
+      "date": "2026-04-07",
+      "subscriptions": {
+        "Development - Engineering": 64.3,
+        "Staging - HR Systems": 67.5,
+        "Production - Marketing": 71.1,
+        "Production - Operations": 74.2,
+        "Production - Finance": 76.3
+      }
+    },
+    {
+      "date": "2026-04-08",
+      "subscriptions": {
+        "Development - Engineering": 62.3,
+        "Staging - HR Systems": 67.7,
+        "Production - Marketing": 70.4,
+        "Production - Operations": 75.3,
+        "Production - Finance": 79.1
+      }
+    },
+    {
+      "date": "2026-04-09",
+      "subscriptions": {
+        "Development - Engineering": 63.6,
+        "Staging - HR Systems": 69.8,
+        "Production - Marketing": 72.6,
+        "Production - Operations": 76.1,
+        "Production - Finance": 77.3
+      }
+    },
+    {
+      "date": "2026-04-10",
+      "subscriptions": {
+        "Development - Engineering": 63.0,
+        "Staging - HR Systems": 67.7,
+        "Production - Marketing": 70.3,
+        "Production - Operations": 73.9,
+        "Production - Finance": 78.1
+      }
+    },
+    {
+      "date": "2026-04-11",
+      "subscriptions": {
+        "Development - Engineering": 65.1,
+        "Staging - HR Systems": 69.5,
+        "Production - Marketing": 71.2,
+        "Production - Operations": 75.3,
+        "Production - Finance": 78.6
+      }
+    },
+    {
+      "date": "2026-04-12",
+      "subscriptions": {
+        "Development - Engineering": 62.7,
+        "Staging - HR Systems": 69.0,
+        "Production - Marketing": 72.5,
+        "Production - Operations": 75.8,
+        "Production - Finance": 78.4
+      }
+    },
+    {
+      "date": "2026-04-13",
+      "subscriptions": {
+        "Development - Engineering": 64.0,
+        "Staging - HR Systems": 67.6,
+        "Production - Marketing": 72.1,
+        "Production - Operations": 74.5,
+        "Production - Finance": 78.6
+      }
+    },
+    {
+      "date": "2026-04-14",
+      "subscriptions": {
+        "Development - Engineering": 65.5,
+        "Staging - HR Systems": 68.3,
+        "Production - Marketing": 71.0,
+        "Production - Operations": 76.3,
+        "Production - Finance": 78.4
+      }
+    },
+    {
+      "date": "2026-04-15",
+      "subscriptions": {
+        "Development - Engineering": 63.2,
+        "Staging - HR Systems": 67.6,
+        "Production - Marketing": 70.3,
+        "Production - Operations": 76.3,
+        "Production - Finance": 78.6
+      }
+    },
+    {
+      "date": "2026-04-16",
+      "subscriptions": {
+        "Development - Engineering": 63.2,
+        "Staging - HR Systems": 69.7,
+        "Production - Marketing": 72.8,
+        "Production - Operations": 75.6,
+        "Production - Finance": 77.2
+      }
+    },
+    {
+      "date": "2026-04-17",
+      "subscriptions": {
+        "Development - Engineering": 64.5,
+        "Staging - HR Systems": 67.6,
+        "Production - Marketing": 69.9,
+        "Production - Operations": 76.6,
+        "Production - Finance": 78.1
+      }
+    },
+    {
+      "date": "2026-04-18",
+      "subscriptions": {
+        "Development - Engineering": 64.5,
+        "Staging - HR Systems": 70.1,
+        "Production - Marketing": 71.2,
+        "Production - Operations": 76.3,
+        "Production - Finance": 78.6
+      }
+    },
+    {
+      "date": "2026-04-19",
+      "subscriptions": {
+        "Development - Engineering": 63.6,
+        "Staging - HR Systems": 68.1,
+        "Production - Marketing": 70.8,
+        "Production - Operations": 74.5,
+        "Production - Finance": 77.9
+      }
+    },
+    {
+      "date": "2026-04-20",
+      "subscriptions": {
+        "Development - Engineering": 63.8,
+        "Staging - HR Systems": 68.6,
+        "Production - Marketing": 70.4,
+        "Production - Operations": 76.5,
+        "Production - Finance": 77.2
+      }
+    },
+    {
+      "date": "2026-04-21",
+      "subscriptions": {
+        "Development - Engineering": 64.5,
+        "Staging - HR Systems": 69.2,
+        "Production - Marketing": 72.7,
+        "Production - Operations": 75.1,
+        "Production - Finance": 78.9
+      }
+    },
+    {
+      "date": "2026-04-22",
+      "subscriptions": {
+        "Development - Engineering": 64.7,
+        "Staging - HR Systems": 69.0,
+        "Production - Marketing": 71.6,
+        "Production - Operations": 73.9,
+        "Production - Finance": 77.4
+      }
+    },
+    {
+      "date": "2026-04-23",
+      "subscriptions": {
+        "Development - Engineering": 63.8,
+        "Staging - HR Systems": 67.5,
+        "Production - Marketing": 72.5,
+        "Production - Operations": 74.5,
+        "Production - Finance": 77.5
+      }
+    },
+    {
+      "date": "2026-04-24",
+      "subscriptions": {
+        "Development - Engineering": 65.5,
+        "Staging - HR Systems": 69.2,
+        "Production - Marketing": 71.1,
+        "Production - Operations": 75.5,
+        "Production - Finance": 77.8
+      }
+    },
+    {
+      "date": "2026-04-25",
+      "subscriptions": {
+        "Development - Engineering": 65.8,
+        "Staging - HR Systems": 67.9,
+        "Production - Marketing": 71.8,
+        "Production - Operations": 74.8,
+        "Production - Finance": 76.9
+      }
+    },
+    {
+      "date": "2026-04-26",
+      "subscriptions": {
+        "Development - Engineering": 65.8,
+        "Staging - HR Systems": 69.1,
+        "Production - Marketing": 71.9,
+        "Production - Operations": 76.4,
+        "Production - Finance": 78.8
+      }
+    },
+    {
+      "date": "2026-04-27",
+      "subscriptions": {
+        "Development - Engineering": 64.9,
+        "Staging - HR Systems": 69.5,
+        "Production - Marketing": 71.7,
+        "Production - Operations": 75.7,
+        "Production - Finance": 78.2
+      }
+    },
+    {
+      "date": "2026-04-28",
+      "subscriptions": {
+        "Development - Engineering": 65.0,
+        "Staging - HR Systems": 69.3,
+        "Production - Marketing": 71.7,
+        "Production - Operations": 77.0,
+        "Production - Finance": 78.2
+      }
+    },
+    {
+      "date": "2026-04-29",
+      "subscriptions": {
+        "Development - Engineering": 66.4,
+        "Staging - HR Systems": 70.5,
+        "Production - Marketing": 71.1,
+        "Production - Operations": 75.9,
+        "Production - Finance": 78.9
+      }
+    },
+    {
+      "date": "2026-04-30",
+      "subscriptions": {
+        "Development - Engineering": 66.3,
+        "Staging - HR Systems": 68.2,
+        "Production - Marketing": 70.7,
+        "Production - Operations": 75.6,
+        "Production - Finance": 76.3
+      }
+    },
+    {
+      "date": "2026-05-01",
+      "subscriptions": {
+        "Development - Engineering": 64.6,
+        "Staging - HR Systems": 68.0,
+        "Production - Marketing": 72.4,
+        "Production - Operations": 76.7,
+        "Production - Finance": 78.7
+      }
+    },
+    {
+      "date": "2026-05-02",
+      "subscriptions": {
+        "Development - Engineering": 64.4,
+        "Staging - HR Systems": 70.0,
+        "Production - Marketing": 72.4,
+        "Production - Operations": 74.8,
+        "Production - Finance": 78.7
+      }
+    },
+    {
+      "date": "2026-05-03",
+      "subscriptions": {
+        "Development - Engineering": 66.9,
+        "Staging - HR Systems": 68.5,
+        "Production - Marketing": 73.3,
+        "Production - Operations": 75.6,
+        "Production - Finance": 77.5
+      }
+    },
+    {
+      "date": "2026-05-04",
+      "subscriptions": {
+        "Development - Engineering": 67.1,
+        "Staging - HR Systems": 70.4,
+        "Production - Marketing": 70.9,
+        "Production - Operations": 75.8,
+        "Production - Finance": 77.6
+      }
+    },
+    {
+      "date": "2026-05-05",
+      "subscriptions": {
+        "Development - Engineering": 65.2,
+        "Staging - HR Systems": 68.5,
+        "Production - Marketing": 71.4,
+        "Production - Operations": 76.7,
+        "Production - Finance": 76.1
+      }
+    },
+    {
+      "date": "2026-05-06",
+      "subscriptions": {
+        "Development - Engineering": 65.9,
+        "Staging - HR Systems": 69.3,
+        "Production - Marketing": 70.6,
+        "Production - Operations": 75.6,
+        "Production - Finance": 77.9
+      }
+    },
+    {
+      "date": "2026-05-07",
+      "subscriptions": {
+        "Development - Engineering": 65.9,
+        "Staging - HR Systems": 68.2,
+        "Production - Marketing": 73.5,
+        "Production - Operations": 77.0,
+        "Production - Finance": 78.9
+      }
+    },
+    {
+      "date": "2026-05-08",
+      "subscriptions": {
+        "Development - Engineering": 64.7,
+        "Staging - HR Systems": 68.9,
+        "Production - Marketing": 70.7,
+        "Production - Operations": 77.0,
+        "Production - Finance": 76.8
+      }
+    },
+    {
+      "date": "2026-05-09",
+      "subscriptions": {
+        "Development - Engineering": 64.9,
+        "Staging - HR Systems": 69.4,
+        "Production - Marketing": 73.3,
+        "Production - Operations": 77.2,
+        "Production - Finance": 76.8
+      }
+    },
+    {
+      "date": "2026-05-10",
+      "subscriptions": {
+        "Development - Engineering": 65.0,
+        "Staging - HR Systems": 70.9,
+        "Production - Marketing": 72.3,
+        "Production - Operations": 76.8,
+        "Production - Finance": 76.3
+      }
+    },
+    {
+      "date": "2026-05-11",
+      "subscriptions": {
+        "Development - Engineering": 64.8,
+        "Staging - HR Systems": 70.3,
+        "Production - Marketing": 71.9,
+        "Production - Operations": 75.0,
+        "Production - Finance": 78.8
+      }
+    },
+    {
+      "date": "2026-05-12",
+      "subscriptions": {
+        "Development - Engineering": 66.6,
+        "Staging - HR Systems": 70.6,
+        "Production - Marketing": 70.9,
+        "Production - Operations": 77.4,
+        "Production - Finance": 76.2
+      }
+    },
+    {
+      "date": "2026-05-13",
+      "subscriptions": {
+        "Development - Engineering": 67.4,
+        "Staging - HR Systems": 69.6,
+        "Production - Marketing": 71.7,
+        "Production - Operations": 76.5,
+        "Production - Finance": 78.7
+      }
+    },
+    {
+      "date": "2026-05-14",
+      "subscriptions": {
+        "Development - Engineering": 65.7,
+        "Staging - HR Systems": 68.7,
+        "Production - Marketing": 72.3,
+        "Production - Operations": 75.7,
+        "Production - Finance": 76.3
+      }
+    },
+    {
+      "date": "2026-05-15",
+      "subscriptions": {
+        "Development - Engineering": 65.4,
+        "Staging - HR Systems": 68.5,
+        "Production - Marketing": 71.4,
+        "Production - Operations": 75.9,
+        "Production - Finance": 76.9
+      }
+    },
+    {
+      "date": "2026-05-16",
+      "subscriptions": {
+        "Development - Engineering": 67.3,
+        "Staging - HR Systems": 69.3,
+        "Production - Marketing": 72.3,
+        "Production - Operations": 75.6,
+        "Production - Finance": 77.0
+      }
+    },
+    {
+      "date": "2026-05-17",
+      "subscriptions": {
+        "Development - Engineering": 65.1,
+        "Staging - HR Systems": 69.2,
+        "Production - Marketing": 70.9,
+        "Production - Operations": 77.3,
+        "Production - Finance": 77.6
+      }
+    },
+    {
+      "date": "2026-05-18",
+      "subscriptions": {
+        "Development - Engineering": 65.7,
+        "Staging - HR Systems": 69.9,
+        "Production - Marketing": 73.7,
+        "Production - Operations": 75.4,
+        "Production - Finance": 78.4
+      }
+    },
+    {
+      "date": "2026-05-19",
+      "subscriptions": {
+        "Development - Engineering": 66.5,
+        "Staging - HR Systems": 70.0,
+        "Production - Marketing": 73.4,
+        "Production - Operations": 76.4,
+        "Production - Finance": 77.4
+      }
+    },
+    {
+      "date": "2026-05-20",
+      "subscriptions": {
+        "Development - Engineering": 67.4,
+        "Staging - HR Systems": 71.5,
+        "Production - Marketing": 72.0,
+        "Production - Operations": 77.7,
+        "Production - Finance": 78.0
+      }
+    },
+    {
+      "date": "2026-05-21",
+      "subscriptions": {
+        "Development - Engineering": 67.3,
+        "Staging - HR Systems": 69.8,
+        "Production - Marketing": 72.0,
+        "Production - Operations": 75.4,
+        "Production - Finance": 76.3
+      }
+    },
+    {
+      "date": "2026-05-22",
+      "subscriptions": {
+        "Development - Engineering": 65.7,
+        "Staging - HR Systems": 70.8,
+        "Production - Marketing": 71.8,
+        "Production - Operations": 75.8,
+        "Production - Finance": 76.2
+      }
+    },
+    {
+      "date": "2026-05-23",
+      "subscriptions": {
+        "Development - Engineering": 68.0,
+        "Staging - HR Systems": 71.3,
+        "Production - Marketing": 73.0,
+        "Production - Operations": 76.2,
+        "Production - Finance": 76.6
+      }
+    },
+    {
+      "date": "2026-05-24",
+      "subscriptions": {
+        "Development - Engineering": 66.5,
+        "Staging - HR Systems": 70.1,
+        "Production - Marketing": 71.5,
+        "Production - Operations": 76.8,
+        "Production - Finance": 76.7
+      }
+    },
+    {
+      "date": "2026-05-25",
+      "subscriptions": {
+        "Development - Engineering": 68.5,
+        "Staging - HR Systems": 71.7,
+        "Production - Marketing": 72.7,
+        "Production - Operations": 76.2,
+        "Production - Finance": 78.8
+      }
+    },
+    {
+      "date": "2026-05-26",
+      "subscriptions": {
+        "Development - Engineering": 66.7,
+        "Staging - HR Systems": 69.8,
+        "Production - Marketing": 71.1,
+        "Production - Operations": 76.7,
+        "Production - Finance": 77.3
+      }
+    },
+    {
+      "date": "2026-05-27",
+      "subscriptions": {
+        "Development - Engineering": 67.3,
+        "Staging - HR Systems": 69.4,
+        "Production - Marketing": 72.7,
+        "Production - Operations": 75.6,
+        "Production - Finance": 76.7
+      }
+    },
+    {
+      "date": "2026-05-28",
+      "subscriptions": {
+        "Development - Engineering": 66.2,
+        "Staging - HR Systems": 70.1,
+        "Production - Marketing": 71.3,
+        "Production - Operations": 75.7,
+        "Production - Finance": 76.8
+      }
+    },
+    {
+      "date": "2026-05-29",
+      "subscriptions": {
+        "Development - Engineering": 66.7,
+        "Staging - HR Systems": 70.6,
+        "Production - Marketing": 72.8,
+        "Production - Operations": 77.9,
+        "Production - Finance": 77.8
+      }
+    },
+    {
+      "date": "2026-05-30",
+      "subscriptions": {
+        "Development - Engineering": 68.2,
+        "Staging - HR Systems": 71.6,
+        "Production - Marketing": 72.4,
+        "Production - Operations": 76.7,
+        "Production - Finance": 78.8
+      }
+    },
+    {
+      "date": "2026-05-31",
+      "subscriptions": {
+        "Development - Engineering": 66.6,
+        "Staging - HR Systems": 71.1,
+        "Production - Marketing": 73.2,
+        "Production - Operations": 75.9,
+        "Production - Finance": 78.3
+      }
+    }
+  ],
+  "heatmap": {
+    "Staging - HR Systems": {
+      "Networking": {
+        "count": 30,
+        "dominant_severity": "Critical"
+      },
+      "Storage": {
+        "count": 31,
+        "dominant_severity": "Critical"
+      },
+      "Compute": {
+        "count": 34,
+        "dominant_severity": "Critical"
+      },
+      "IAM": {
+        "count": 36,
+        "dominant_severity": "Critical"
+      },
+      "Data Protection": {
+        "count": 38,
+        "dominant_severity": "Critical"
+      },
+      "Monitoring": {
+        "count": 41,
+        "dominant_severity": "High"
+      }
+    },
+    "Production - Operations": {
+      "Networking": {
+        "count": 23,
+        "dominant_severity": "Critical"
+      },
+      "Storage": {
+        "count": 31,
+        "dominant_severity": "Critical"
+      },
+      "Compute": {
+        "count": 24,
+        "dominant_severity": "Critical"
+      },
+      "IAM": {
+        "count": 28,
+        "dominant_severity": "Critical"
+      },
+      "Data Protection": {
+        "count": 25,
+        "dominant_severity": "Critical"
+      },
+      "Monitoring": {
+        "count": 24,
+        "dominant_severity": "High"
+      }
+    },
+    "Development - Engineering": {
+      "Networking": {
+        "count": 26,
+        "dominant_severity": "Critical"
+      },
+      "Storage": {
+        "count": 34,
+        "dominant_severity": "Critical"
+      },
+      "Compute": {
+        "count": 37,
+        "dominant_severity": "Critical"
+      },
+      "IAM": {
+        "count": 46,
+        "dominant_severity": "Critical"
+      },
+      "Data Protection": {
+        "count": 52,
+        "dominant_severity": "Critical"
+      },
+      "Monitoring": {
+        "count": 47,
+        "dominant_severity": "High"
+      }
+    },
+    "Production - Marketing": {
+      "Networking": {
+        "count": 31,
+        "dominant_severity": "Critical"
+      },
+      "Storage": {
+        "count": 38,
+        "dominant_severity": "Critical"
+      },
+      "Compute": {
+        "count": 31,
+        "dominant_severity": "Critical"
+      },
+      "IAM": {
+        "count": 31,
+        "dominant_severity": "Critical"
+      },
+      "Data Protection": {
+        "count": 23,
+        "dominant_severity": "Critical"
+      },
+      "Monitoring": {
+        "count": 29,
+        "dominant_severity": "High"
+      }
+    },
+    "Production - Finance": {
+      "Networking": {
+        "count": 20,
+        "dominant_severity": "Critical"
+      },
+      "Storage": {
+        "count": 21,
+        "dominant_severity": "Critical"
+      },
+      "Compute": {
+        "count": 25,
+        "dominant_severity": "Critical"
+      },
+      "IAM": {
+        "count": 29,
+        "dominant_severity": "Critical"
+      },
+      "Data Protection": {
+        "count": 31,
+        "dominant_severity": "Critical"
+      },
+      "Monitoring": {
+        "count": 21,
+        "dominant_severity": "High"
+      }
+    }
+  },
+  "owner_accountability": [
+    {
+      "owner": "Finance IT",
+      "total_findings": 111,
+      "overdue": 11,
+      "avg_days_overdue": 1.5
+    },
+    {
+      "owner": "Cloud Ops Team",
+      "total_findings": 95,
+      "overdue": 7,
+      "avg_days_overdue": 1.4
+    },
+    {
+      "owner": "DevOps - Engineering",
+      "total_findings": 133,
+      "overdue": 7,
+      "avg_days_overdue": 1.4
+    },
+    {
+      "owner": "Security Team",
+      "total_findings": 140,
+      "overdue": 6,
+      "avg_days_overdue": 1.7
+    },
+    {
+      "owner": "IAM Team",
+      "total_findings": 111,
+      "overdue": 5,
+      "avg_days_overdue": 1.8
+    },
+    {
+      "owner": "Network Team",
+      "total_findings": 113,
+      "overdue": 5,
+      "avg_days_overdue": 1.6
+    },
+    {
+      "owner": "Data Platform Team",
+      "total_findings": 126,
+      "overdue": 4,
+      "avg_days_overdue": 1.5
+    },
+    {
+      "owner": "HR Systems Team",
+      "total_findings": 108,
+      "overdue": 2,
+      "avg_days_overdue": 2.5
+    }
+  ]
+}

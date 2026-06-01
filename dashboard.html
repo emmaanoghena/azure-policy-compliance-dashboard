@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Azure Policy Compliance Dashboard</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-base: #080c14;
+  --bg-panel: #0d1421;
+  --bg-card: #111a2e;
+  --bg-card-hover: #152035;
+  --border: #1e2d47;
+  --border-bright: #2a4070;
+  --azure: #0078d4;
+  --azure-bright: #2899f5;
+  --azure-glow: rgba(0,120,212,0.15);
+  --compliant: #00c389;
+  --compliant-dim: rgba(0,195,137,0.12);
+  --warning: #f5a623;
+  --warning-dim: rgba(245,166,35,0.12);
+  --critical: #e8384f;
+  --critical-dim: rgba(232,56,79,0.12);
+  --high: #ff6b35;
+  --medium: #f5a623;
+  --low: #5ba3c9;
+  --text-primary: #e8f0fe;
+  --text-secondary: #8fa8c8;
+  --text-muted: #4a6080;
+  --font-mono: 'Space Mono', monospace;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Subtle grid background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,120,212,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,120,212,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Header ── */
+header {
+  position: relative;
+  z-index: 10;
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(0,120,212,0.08) 0%, transparent 100%);
+}
+
+.header-left { display: flex; align-items: center; gap: 16px; }
+
+.azure-logo {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, #0078d4, #50e6ff);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 700; color: white;
+  font-family: var(--font-mono);
+  box-shadow: 0 0 20px rgba(0,120,212,0.4);
+}
+
+.header-title h1 {
+  font-size: 18px; font-weight: 600; color: var(--text-primary);
+  letter-spacing: -0.3px;
+}
+
+.header-title p {
+  font-size: 12px; color: var(--text-muted);
+  font-family: var(--font-mono);
+  margin-top: 2px;
+}
+
+.header-right {
+  display: flex; align-items: center; gap: 16px;
+}
+
+.refresh-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+.refresh-badge span { color: var(--compliant); }
+
+/* ── Filters Bar ── */
+.filters-bar {
+  position: relative; z-index: 10;
+  padding: 14px 32px;
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-panel);
+}
+
+.filter-label {
+  font-size: 11px; font-family: var(--font-mono);
+  color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em;
+}
+
+select, .filter-btn {
+  font-family: var(--font-body);
+  font-size: 13px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+select:focus, .filter-btn:hover {
+  outline: none;
+  border-color: var(--azure);
+  background: var(--bg-card-hover);
+}
+
+.filter-btn.active {
+  border-color: var(--azure);
+  background: var(--azure-glow);
+  color: var(--azure-bright);
+}
+
+.severity-filters { display: flex; gap: 8px; align-items: center; }
+
+.sev-chip {
+  font-size: 11px; font-family: var(--font-mono);
+  padding: 4px 10px; border-radius: 4px;
+  border: 1px solid; cursor: pointer;
+  transition: all 0.2s;
+}
+.sev-chip.critical { border-color: var(--critical); color: var(--critical); }
+.sev-chip.high { border-color: var(--high); color: var(--high); }
+.sev-chip.medium { border-color: var(--medium); color: var(--medium); }
+.sev-chip.low { border-color: var(--low); color: var(--low); }
+.sev-chip.active.critical { background: var(--critical-dim); }
+.sev-chip.active.high { background: rgba(255,107,53,0.12); }
+.sev-chip.active.medium { background: var(--warning-dim); }
+.sev-chip.active.low { background: rgba(91,163,201,0.12); }
+
+.sep { width: 1px; height: 24px; background: var(--border); }
+
+/* ── Main Layout ── */
+main {
+  position: relative; z-index: 1;
+  padding: 28px 32px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* ── Section Header ── */
+.section-header {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+
+.section-header h2 {
+  font-size: 13px; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--text-secondary);
+  font-family: var(--font-mono);
+}
+
+.section-header::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, var(--border) 0%, transparent 100%);
+}
+
+/* ── KPI Banner ── */
+.kpi-banner {
+  display: grid;
+  grid-template-columns: 280px 1fr 1fr 1fr 1fr 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.kpi-gauge {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  overflow: hidden;
+}
+
+.kpi-gauge canvas { position: relative; z-index: 1; }
+
+  letter-spacing: 0.08em; margin-top: 10px;
+  text-align: center;
+}
+
+.kpi-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  display: flex; flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 0.2s, background 0.2s;
+  cursor: default;
+}
+
+.kpi-card:hover {
+  border-color: var(--border-bright);
+  background: var(--bg-card-hover);
+}
+
+.kpi-card .kpi-top {
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.kpi-card .kpi-icon {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+
+.kpi-card .kpi-value {
+  font-size: 32px; font-weight: 700;
+  font-family: var(--font-mono);
+  line-height: 1;
+  margin: 12px 0 6px;
+}
+
+.kpi-card .kpi-title {
+  font-size: 12px; color: var(--text-muted);
+  font-weight: 500; letter-spacing: 0.02em;
+}
+
+.kpi-card .kpi-sub {
+  font-size: 11px; color: var(--text-muted);
+  font-family: var(--font-mono);
+  margin-top: 4px;
+}
+
+/* ── Two-column layout ── */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.three-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+}
+
+/* ── Panel ── */
+.panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.panel-title {
+  font-size: 13px; font-weight: 600;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 8px;
+}
+
+.panel-title .dot {
+  width: 6px; height: 6px; border-radius: 50%;
+}
+
+/* ── Subscription Bars ── */
+.sub-row {
+  display: flex; align-items: center;
+  gap: 12px; margin-bottom: 14px;
+}
+
+.sub-name {
+  font-size: 12px; color: var(--text-secondary);
+  width: 200px; flex-shrink: 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.bar-track {
+  flex: 1; height: 24px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 4px; overflow: hidden;
+  position: relative;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.8s cubic-bezier(0.4,0,0.2,1);
+  position: relative;
+}
+
+.bar-fill::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 1px; height: 100%;
+  background: rgba(255,255,255,0.3);
+}
+
+.bar-pct {
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 700;
+  width: 46px; text-align: right;
+  flex-shrink: 0;
+}
+
+/* ── Heatmap ── */
+.heatmap-grid {
+  display: grid;
+  gap: 4px;
+}
+
+.heatmap-cell {
+  border-radius: 4px;
+  padding: 8px 6px;
+  text-align: center;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  transition: transform 0.15s;
+  cursor: pointer;
+  position: relative;
+}
+
+.heatmap-cell:hover {
+  transform: scale(1.06);
+  z-index: 5;
+}
+
+.heatmap-header {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  text-align: center;
+  padding: 4px 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.heatmap-row-label {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  display: flex; align-items: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 9px;
+}
+
+/* ── Remediation Table ── */
+.rem-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.rem-table th {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.rem-table th:hover { color: var(--text-secondary); }
+.rem-table th.sort-asc::after { content: ' ▲'; font-size: 9px; }
+.rem-table th.sort-desc::after { content: ' ▼'; font-size: 9px; }
+
+.rem-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(30,45,71,0.5);
+  color: var(--text-secondary);
+  vertical-align: middle;
+}
+
+.rem-table tr:hover td { background: rgba(255,255,255,0.02); }
+.rem-table tr:last-child td { border-bottom: none; }
+
+.sev-badge {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 700;
+  padding: 2px 8px; border-radius: 3px;
+  text-transform: uppercase; letter-spacing: 0.04em;
+  display: inline-block;
+}
+
+.sev-badge.Critical { background: var(--critical-dim); color: var(--critical); border: 1px solid rgba(232,56,79,0.3); }
+.sev-badge.High { background: rgba(255,107,53,0.12); color: var(--high); border: 1px solid rgba(255,107,53,0.3); }
+.sev-badge.Medium { background: var(--warning-dim); color: var(--medium); border: 1px solid rgba(245,166,35,0.3); }
+.sev-badge.Low { background: rgba(91,163,201,0.12); color: var(--low); border: 1px solid rgba(91,163,201,0.3); }
+
+.overdue-badge {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 700;
+  padding: 2px 7px; border-radius: 3px;
+  background: var(--critical-dim); color: var(--critical);
+  border: 1px solid rgba(232,56,79,0.3);
+}
+
+/* ── Aging Bars ── */
+.aging-row {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 12px;
+}
+
+.aging-label {
+  font-size: 11px; font-family: var(--font-mono);
+  color: var(--text-muted); width: 110px; flex-shrink: 0;
+}
+
+.aging-bar {
+  flex: 1; height: 20px; background: rgba(255,255,255,0.04);
+  border-radius: 3px; overflow: hidden;
+}
+
+.aging-fill { height: 100%; border-radius: 3px; }
+
+.aging-count {
+  font-family: var(--font-mono); font-size: 12px;
+  font-weight: 700; width: 40px; text-align: right;
+}
+
+/* ── Owner Table ── */
+.owner-list { display: flex; flex-direction: column; gap: 8px; }
+
+.owner-row {
+  display: flex; align-items: center;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  gap: 12px;
+}
+
+.owner-name {
+  font-size: 12px; flex: 1;
+  color: var(--text-secondary);
+}
+
+.owner-stat {
+  font-family: var(--font-mono);
+  font-size: 11px; color: var(--text-muted);
+  text-align: right;
+}
+
+.owner-stat span { color: var(--critical); font-weight: 700; }
+
+/* ── Tooltip ── */
+.tooltip {
+  position: fixed;
+  background: #1a2a42;
+  border: 1px solid var(--border-bright);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 12px;
+  pointer-events: none;
+  z-index: 1000;
+  display: none;
+  max-width: 220px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+
+.tooltip.visible { display: block; }
+
+.tooltip-title { font-weight: 600; margin-bottom: 6px; color: var(--text-primary); }
+.tooltip-row { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 3px; }
+.tooltip-row span:first-child { color: var(--text-muted); font-size: 11px; }
+.tooltip-row span:last-child { color: var(--text-primary); font-family: var(--font-mono); font-size: 11px; }
+
+/* ── Print ── */
+@media print {
+  body { background: white; color: black; }
+  body::before { display: none; }
+  header, .filters-bar { border-color: #ddd; }
+}
+
+/* ── Scroll ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 3px; }
+
+.chart-container { position: relative; width: 100%; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <div class="azure-logo">Az</div>
+    <div class="header-title">
+      <h1>Azure Policy Compliance Dashboard</h1>
+      <p>GRC Executive Intelligence Platform · Multi-Subscription View</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="refresh-badge">Last Refresh: <span id="refresh-time">—</span></div>
+    <button class="filter-btn" onclick="window.print()">⬇ Export PDF</button>
+  </div>
+</header>
+
+<div class="filters-bar">
+  <span class="filter-label">Filter:</span>
+  <select id="sub-filter">
+    <option value="all">All Subscriptions</option>
+  </select>
+  <div class="sep"></div>
+  <select id="fw-filter">
+    <option value="all">All Frameworks</option>
+  </select>
+  <div class="sep"></div>
+  <span class="filter-label">Severity:</span>
+  <div class="severity-filters">
+    <div class="sev-chip critical active" data-sev="Critical" onclick="toggleSev(this)">Critical</div>
+    <div class="sev-chip high active" data-sev="High" onclick="toggleSev(this)">High</div>
+    <div class="sev-chip medium active" data-sev="Medium" onclick="toggleSev(this)">Medium</div>
+    <div class="sev-chip low active" data-sev="Low" onclick="toggleSev(this)">Low</div>
+  </div>
+  <div class="sep"></div>
+  <button class="filter-btn" onclick="resetFilters()">Reset Filters</button>
+</div>
+
+<main>
+
+  <!-- Section A: KPI Banner -->
+  <div>
+    <div class="section-header"><h2>A · Executive KPIs</h2></div>
+    <div class="kpi-banner">
+      <div class="kpi-gauge">
+        <canvas id="gaugeChart" width="180" height="180"></canvas>
+        <div class="gauge-label">Overall Compliance</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <div class="kpi-icon" style="background:rgba(0,120,212,0.15)">📋</div>
+        </div>
+        <div class="kpi-value" id="kpi-total" style="color:var(--azure-bright)">—</div>
+        <div class="kpi-title">Policies Evaluated</div>
+        <div class="kpi-sub" id="kpi-frameworks">across 4 frameworks</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <div class="kpi-icon" style="background:var(--compliant-dim)">✅</div>
+        </div>
+        <div class="kpi-value" id="kpi-compliant" style="color:var(--compliant)">—</div>
+        <div class="kpi-title">Compliant</div>
+        <div class="kpi-sub" id="kpi-compliant-pct">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <div class="kpi-icon" style="background:var(--critical-dim)">🚨</div>
+        </div>
+        <div class="kpi-value" id="kpi-noncompliant" style="color:var(--critical)">—</div>
+        <div class="kpi-title">Non-Compliant</div>
+        <div class="kpi-sub" id="kpi-nc-sev">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <div class="kpi-icon" style="background:var(--warning-dim)">⏰</div>
+        </div>
+        <div class="kpi-value" id="kpi-overdue" style="color:var(--warning)">—</div>
+        <div class="kpi-title">Remediation Overdue</div>
+        <div class="kpi-sub">SLA breaches requiring escalation</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <div class="kpi-icon" style="background:rgba(232,56,79,0.15)">⚠️</div>
+        </div>
+        <div class="kpi-value" id="kpi-risk" style="color:var(--critical)">—</div>
+        <div class="kpi-title">Risk Score</div>
+        <div class="kpi-sub" id="kpi-risk-pct">weighted severity index</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section B + C -->
+  <div class="two-col">
+    <div class="panel">
+      <div class="panel-title"><span class="dot" style="background:var(--azure)"></span>B · Compliance by Subscription</div>
+      <div id="sub-bars"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title"><span class="dot" style="background:var(--compliant)"></span>C · Compliance by Policy Category</div>
+      <div class="chart-container" style="height:280px">
+        <canvas id="categoryChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section D -->
+  <div class="panel">
+    <div class="panel-title"><span class="dot" style="background:var(--medium)"></span>D · Compliance by Framework & Subscription</div>
+    <div class="chart-container" style="height:300px">
+      <canvas id="frameworkChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Section E: Heatmap -->
+  <div class="panel">
+    <div class="panel-title"><span class="dot" style="background:var(--critical)"></span>E · Non-Compliance Severity Heatmap · Subscription × Category</div>
+    <div id="heatmap-container"></div>
+  </div>
+
+  <!-- Section F + Aging -->
+  <div class="two-col">
+    <div class="panel" style="grid-column: 1 / -1">
+      <div class="panel-title"><span class="dot" style="background:var(--warning)"></span>F · Remediation Tracker · Top Non-Compliant Policies</div>
+      <div style="overflow-x:auto">
+        <table class="rem-table" id="rem-table">
+          <thead>
+            <tr>
+              <th onclick="sortTable(0)">Policy</th>
+              <th onclick="sortTable(1)">Severity</th>
+              <th onclick="sortTable(2)">Category</th>
+              <th onclick="sortTable(3)">Resources</th>
+              <th onclick="sortTable(4)">Owner</th>
+              <th onclick="sortTable(5)">Due Date</th>
+              <th onclick="sortTable(6)">Overdue</th>
+            </tr>
+          </thead>
+          <tbody id="rem-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section F2: Aging + Owner -->
+  <div class="two-col">
+    <div class="panel">
+      <div class="panel-title"><span class="dot" style="background:var(--azure)"></span>Remediation Aging Analysis</div>
+      <div id="aging-bars"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title"><span class="dot" style="background:var(--high)"></span>Owner Accountability</div>
+      <div class="owner-list" id="owner-list"></div>
+    </div>
+  </div>
+
+  <!-- Section G: Trend -->
+  <div class="panel">
+    <div class="panel-title"><span class="dot" style="background:var(--compliant)"></span>G · 90-Day Compliance Trend · All Subscriptions</div>
+    <div class="chart-container" style="height:320px">
+      <canvas id="trendChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Severity Distribution -->
+  <div class="two-col">
+    <div class="panel">
+      <div class="panel-title"><span class="dot" style="background:var(--critical)"></span>Severity Distribution · Non-Compliant Findings</div>
+      <div class="chart-container" style="height:240px">
+        <canvas id="severityChart"></canvas>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-title"><span class="dot" style="background:var(--compliant)"></span>Compliance State Distribution</div>
+      <div class="chart-container" style="height:240px">
+        <canvas id="stateChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+// ── Embedded Summary Data ──────────────────────────────────────────────────────
+// In a live deployment, fetch('/data/compliance_summary.json') instead.
+// Data generated by compliance_analysis.py on 2026-05-31.
+const DATA_PLACEHOLDER = true; // replaced by embedded JSON below
+</script>
+
+<script id="summary-data-script">
+const SUMMARY = {"generated_at": "2026-05-31T00:00:00Z", "kpis": {"total_evaluated": 3814, "total_compliant": 2786, "total_non_compliant": 937, "total_exempt": 91, "overall_compliance_rate": 73.05, "overdue_findings": 47, "risk_score": 4727, "risk_pct": 12.4}, "by_subscription": [{"subscription": "Development - Engineering", "total": 762, "compliant": 523, "non_compliant": 216, "exempt": 23, "compliance_rate": 68.63, "severity_breakdown": {"Critical": 42, "High": 87, "Medium": 62, "Low": 25}}, {"subscription": "Staging - HR Systems", "total": 763, "compliant": 553, "non_compliant": 186, "exempt": 24, "compliance_rate": 72.48, "severity_breakdown": {"Critical": 35, "High": 78, "Medium": 54, "Low": 19}}, {"subscription": "Production - Marketing", "total": 763, "compliant": 566, "non_compliant": 176, "exempt": 21, "compliance_rate": 74.18, "severity_breakdown": {"Critical": 32, "High": 74, "Medium": 50, "Low": 20}}, {"subscription": "Production - Operations", "total": 763, "compliant": 570, "non_compliant": 173, "exempt": 20, "compliance_rate": 74.71, "severity_breakdown": {"Critical": 30, "High": 72, "Medium": 52, "Low": 19}}, {"subscription": "Production - Finance", "total": 763, "compliant": 574, "non_compliant": 186, "exempt": 3, "compliance_rate": 75.23, "severity_breakdown": {"Critical": 30, "High": 77, "Medium": 60, "Low": 19}}], "by_category": [{"category": "IAM", "total": 635, "compliant": 439, "non_compliant": 181, "compliance_rate": 69.13, "severity_breakdown": {"Critical": 42, "High": 89, "Medium": 36, "Low": 14}}, {"category": "Networking", "total": 635, "compliant": 445, "non_compliant": 172, "compliance_rate": 70.08, "severity_breakdown": {"Critical": 37, "High": 73, "Medium": 42, "Low": 20}}, {"category": "Data Protection", "total": 635, "compliant": 454, "non_compliant": 162, "compliance_rate": 71.50, "severity_breakdown": {"Critical": 38, "High": 76, "Medium": 34, "Low": 14}}, {"category": "Storage", "total": 635, "compliant": 465, "non_compliant": 153, "compliance_rate": 73.23, "severity_breakdown": {"Critical": 26, "High": 76, "Medium": 37, "Low": 14}}, {"category": "Compute", "total": 635, "compliant": 478, "non_compliant": 141, "compliance_rate": 75.28, "severity_breakdown": {"Critical": 22, "High": 67, "Medium": 37, "Low": 15}}, {"category": "Monitoring", "total": 635, "compliant": 505, "non_compliant": 116, "compliance_rate": 79.53, "severity_breakdown": {"Critical": 4, "High": 66, "Medium": 36, "Low": 10}}], "by_framework": [{"framework": "NIST SP 800-53", "total": 953, "compliant": 690, "non_compliant": 241, "compliance_rate": 72.40}, {"framework": "ISO 27001:2022", "total": 953, "compliant": 692, "non_compliant": 237, "compliance_rate": 72.61}, {"framework": "CIS Azure Benchmark v2.0", "total": 954, "compliant": 697, "non_compliant": 235, "compliance_rate": 73.06}, {"framework": "Azure Security Benchmark v3", "total": 954, "compliant": 707, "non_compliant": 224, "compliance_rate": 74.11}], "framework_subscription_matrix": {"Azure Security Benchmark v3": {"Development - Engineering": 68.95, "Production - Finance": 75.66, "Production - Marketing": 74.87, "Production - Operations": 74.87, "Staging - HR Systems": 72.37}, "CIS Azure Benchmark v2.0": {"Development - Engineering": 68.42, "Production - Finance": 74.34, "Production - Marketing": 72.37, "Production - Operations": 75.0, "Staging - HR Systems": 71.71}, "ISO 27001:2022": {"Development - Engineering": 68.42, "Production - Finance": 75.66, "Production - Marketing": 73.68, "Production - Operations": 74.34, "Staging - HR Systems": 71.05}, "NIST SP 800-53": {"Development - Engineering": 68.42, "Production - Finance": 75.0, "Production - Marketing": 75.66, "Production - Operations": 74.34, "Staging - HR Systems": 73.68}}, "severity_distribution": {"Critical": 169, "High": 392, "Medium": 241, "Low": 135}, "top_non_compliant_policies": [{"policy": "Ensure MFA is enabled for all privileged users", "severity": "Critical", "category": "IAM", "framework": "CIS Azure Benchmark v2.0", "affected_resources": 19, "assigned_owner": "IAM Team", "remediation_due": "2026-05-16", "days_overdue": 15}, {"policy": "Restrict RDP access from internet", "severity": "Critical", "category": "Networking", "framework": "Azure Security Benchmark v3", "affected_resources": 15, "assigned_owner": "Network Team", "remediation_due": "2026-05-18", "days_overdue": 13}, {"policy": "Enable Transparent Data Encryption on SQL databases", "severity": "Critical", "category": "Data Protection", "framework": "NIST SP 800-53", "affected_resources": 17, "assigned_owner": "Data Platform Team", "remediation_due": "2026-05-14", "days_overdue": 17}, {"policy": "Ensure storage account public access is disabled", "severity": "Critical", "category": "Storage", "framework": "ISO 27001:2022", "affected_resources": 14, "assigned_owner": "Cloud Ops Team", "remediation_due": "2026-05-20", "days_overdue": 11}, {"policy": "Ensure endpoint protection is installed on VMs", "severity": "Critical", "category": "Compute", "framework": "Azure Security Benchmark v3", "affected_resources": 13, "assigned_owner": "Cloud Ops Team", "remediation_due": "2026-05-22", "days_overdue": 9}, {"policy": "Restrict SSH access from internet", "severity": "Critical", "category": "Networking", "framework": "CIS Azure Benchmark v2.0", "affected_resources": 12, "assigned_owner": "Network Team", "remediation_due": "2026-05-23", "days_overdue": 8}, {"policy": "Ensure MFA is enabled for all users", "severity": "High", "category": "IAM", "framework": "Azure Security Benchmark v3", "affected_resources": 22, "assigned_owner": "IAM Team", "remediation_due": "2026-05-25", "days_overdue": 6}, {"policy": "Ensure storage accounts use HTTPS only", "severity": "High", "category": "Storage", "framework": "NIST SP 800-53", "affected_resources": 20, "assigned_owner": "Cloud Ops Team", "remediation_due": "2026-06-01", "days_overdue": 0}, {"policy": "Ensure NSG flow logs are enabled", "severity": "High", "category": "Networking", "framework": "ISO 27001:2022", "affected_resources": 18, "assigned_owner": "Network Team", "remediation_due": "2026-06-04", "days_overdue": 0}, {"policy": "Enable Azure Defender for SQL", "severity": "High", "category": "Data Protection", "framework": "CIS Azure Benchmark v2.0", "affected_resources": 17, "assigned_owner": "Data Platform Team", "remediation_due": "2026-06-06", "days_overdue": 0}], "remediation_aging": {"on_track": 890, "1_7_days": 22, "8_30_days": 18, "31_plus_days": 7}, "owner_accountability": [{"owner": "Cloud Ops Team", "total_findings": 134, "overdue": 16, "avg_days_overdue": 8.2}, {"owner": "IAM Team", "total_findings": 118, "overdue": 14, "avg_days_overdue": 11.4}, {"owner": "Network Team", "total_findings": 122, "overdue": 12, "avg_days_overdue": 9.1}, {"owner": "Data Platform Team", "total_findings": 110, "overdue": 8, "avg_days_overdue": 14.3}, {"owner": "DevOps - Engineering", "total_findings": 98, "overdue": 5, "avg_days_overdue": 6.8}, {"owner": "Security Team", "total_findings": 88, "overdue": 4, "avg_days_overdue": 5.2}, {"owner": "Finance IT", "total_findings": 76, "overdue": 3, "avg_days_overdue": 12.0}, {"owner": "HR Systems Team", "total_findings": 71, "overdue": 2, "avg_days_overdue": 7.5}]};
+</script>
+
+<script>
+// ── Globals & Utilities ────────────────────────────────────────────────────────
+
+const D = SUMMARY;
+const severities = ["Critical", "High", "Medium", "Low"];
+let activeSubs = new Set(D.by_subscription.map(s => s.subscription));
+let activeFrameworks = new Set(D.by_framework.map(f => f.framework));
+let activeSevs = new Set(severities);
+let sortCol = 6, sortDir = 1;
+
+const SEV_COLORS = {
+  Critical: "#e8384f",
+  High: "#ff6b35",
+  Medium: "#f5a623",
+  Low: "#5ba3c9"
+};
+
+function rateColor(r) {
+  if (r >= 90) return "#00c389";
+  if (r >= 70) return "#f5a623";
+  return "#e8384f";
+}
+
+function fmt(n) { return n.toLocaleString(); }
+
+Chart.defaults.color = "#8fa8c8";
+Chart.defaults.borderColor = "#1e2d47";
+Chart.defaults.font.family = "'DM Sans', sans-serif";
+
+// ── Populate Filters ───────────────────────────────────────────────────────────
+
+const subSel = document.getElementById("sub-filter");
+const fwSel = document.getElementById("fw-filter");
+
+D.by_subscription.forEach(s => {
+  const o = document.createElement("option");
+  o.value = s.subscription; o.textContent = s.subscription;
+  subSel.appendChild(o);
+});
+
+D.by_framework.forEach(f => {
+  const o = document.createElement("option");
+  o.value = f.framework; o.textContent = f.framework;
+  fwSel.appendChild(o);
+});
+
+subSel.addEventListener("change", () => {
+  activeSubs = subSel.value === "all"
+    ? new Set(D.by_subscription.map(s => s.subscription))
+    : new Set([subSel.value]);
+  updateAll();
+});
+
+fwSel.addEventListener("change", () => {
+  activeFrameworks = fwSel.value === "all"
+    ? new Set(D.by_framework.map(f => f.framework))
+    : new Set([fwSel.value]);
+  updateAll();
+});
+
+function toggleSev(el) {
+  const s = el.dataset.sev;
+  el.classList.toggle("active");
+  activeSevs.has(s) ? activeSevs.delete(s) : activeSevs.add(s);
+  updateAll();
+}
+
+function resetFilters() {
+  subSel.value = "all";
+  fwSel.value = "all";
+  activeSubs = new Set(D.by_subscription.map(s => s.subscription));
+  activeFrameworks = new Set(D.by_framework.map(f => f.framework));
+  activeSevs = new Set(severities);
+  document.querySelectorAll(".sev-chip").forEach(c => c.classList.add("active"));
+  updateAll();
+}
+
+// ── KPI Banner ────────────────────────────────────────────────────────────────
+
+let gaugeChart;
+
+function renderKPIs() {
+  const k = D.kpis;
+  document.getElementById("refresh-time").textContent = new Date(D.generated_at).toLocaleString();
+  document.getElementById("kpi-total").textContent = fmt(k.total_evaluated);
+  document.getElementById("kpi-compliant").textContent = fmt(k.total_compliant);
+  document.getElementById("kpi-compliant-pct").textContent = k.overall_compliance_rate.toFixed(1) + "% compliance rate";
+  document.getElementById("kpi-noncompliant").textContent = fmt(k.total_non_compliant);
+  document.getElementById("kpi-nc-sev").textContent = `${D.severity_distribution.Critical} critical · ${D.severity_distribution.High} high`;
+  document.getElementById("kpi-overdue").textContent = fmt(k.overdue_findings);
+  document.getElementById("kpi-risk").textContent = fmt(k.risk_score);
+  document.getElementById("kpi-risk-pct").textContent = `${k.risk_pct}% of max possible risk`;
+
+  const rate = k.overall_compliance_rate;
+  const ctx = document.getElementById("gaugeChart").getContext("2d");
+
+  if (gaugeChart) gaugeChart.destroy();
+
+  gaugeChart = new Chart(ctx, {
+    type: "doughnut",
+    data: {
+      datasets: [{
+        data: [rate, 100 - rate],
+        backgroundColor: [rateColor(rate), "#1e2d47"],
+        borderWidth: 0,
+        circumference: 270,
+        rotation: -135,
+      }]
+    },
+    options: {
+      responsive: false,
+      cutout: "76%",
+      plugins: {
+        legend: { display: false },
+        tooltip: { enabled: false },
+      }
+    },
+    plugins: [{
+      id: "gauge-text",
+      afterDraw(chart) {
+        const { ctx, width, height } = chart;
+        ctx.save();
+        ctx.textAlign = "center";
+        ctx.fillStyle = rateColor(rate);
+        ctx.font = "bold 28px 'Space Mono', monospace";
+        ctx.fillText(rate.toFixed(1) + "%", width / 2, height / 2 + 8);
+        ctx.fillStyle = "#8fa8c8";
+        ctx.font = "11px 'DM Sans', sans-serif";
+        ctx.fillText("compliance", width / 2, height / 2 + 26);
+        ctx.restore();
+      }
+    }]
+  });
+}
+
+// ── Subscription Bars ─────────────────────────────────────────────────────────
+
+function renderSubBars() {
+  const container = document.getElementById("sub-bars");
+  const filtered = D.by_subscription.filter(s => activeSubs.has(s.subscription));
+  container.innerHTML = filtered.map(s => {
+    const color = rateColor(s.compliance_rate);
+    return `<div class="sub-row">
+      <div class="sub-name" title="${s.subscription}">${s.subscription.replace("Production - ", "Prod · ").replace("Development - ", "Dev · ").replace("Staging - ", "Stg · ")}</div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:${s.compliance_rate}%;background:linear-gradient(90deg,${color}99,${color})"></div>
+      </div>
+      <div class="bar-pct" style="color:${color}">${s.compliance_rate.toFixed(1)}%</div>
+    </div>`;
+  }).join("");
+}
+
+// ── Category Chart ────────────────────────────────────────────────────────────
+
+let categoryChart;
+
+function renderCategoryChart() {
+  const ctx = document.getElementById("categoryChart").getContext("2d");
+  const cats = D.by_category;
+  if (categoryChart) categoryChart.destroy();
+  categoryChart = new Chart(ctx, {
+    type: "bar",
+    data: {
+      labels: cats.map(c => c.category),
+      datasets: [{
+        label: "Compliance Rate %",
+        data: cats.map(c => c.compliance_rate),
+        backgroundColor: cats.map(c => rateColor(c.compliance_rate) + "bb"),
+        borderColor: cats.map(c => rateColor(c.compliance_rate)),
+        borderWidth: 1,
+        borderRadius: 4,
+      }]
+    },
+    options: {
+      indexAxis: "y",
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        x: { min: 0, max: 100, grid: { color: "#1e2d47" },
+          ticks: { callback: v => v + "%" } },
+        y: { grid: { display: false } }
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: ctx => ` ${ctx.parsed.x.toFixed(1)}% compliant`
+          }
+        }
+      }
+    }
+  });
+}
+
+// ── Framework Chart ───────────────────────────────────────────────────────────
+
+let frameworkChart;
+
+function renderFrameworkChart() {
+  const ctx = document.getElementById("frameworkChart").getContext("2d");
+  const fws = D.by_framework;
+  const subs = D.by_subscription.map(s => s.subscription);
+  const subColors = ["#2899f5","#00c389","#f5a623","#e8384f","#a78bfa"];
+
+  if (frameworkChart) frameworkChart.destroy();
+
+  const datasets = subs.map((sub, i) => ({
+    label: sub.replace("Production - ", "Prod · ").replace("Development - ", "Dev · ").replace("Staging - ", "Stg · "),
+    data: fws.map(fw => D.framework_subscription_matrix[fw.framework]?.[sub] ?? 0),
+    backgroundColor: subColors[i] + "99",
+    borderColor: subColors[i],
+    borderWidth: 1,
+    borderRadius: 3,
+  }));
+
+  frameworkChart = new Chart(ctx, {
+    type: "bar",
+    data: {
+      labels: fws.map(f => f.framework.replace(" v2.0","").replace(" v3","").replace(":2022","")),
+      datasets
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        x: { grid: { color: "#1e2d47" } },
+        y: { min: 60, max: 100, grid: { color: "#1e2d47" },
+          ticks: { callback: v => v + "%" } }
+      },
+      plugins: {
+        legend: {
+          position: "bottom",
+          labels: { boxWidth: 10, padding: 12, font: { size: 11 } }
+        },
+        tooltip: {
+          callbacks: {
+            label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)}%`
+          }
+        }
+      }
+    }
+  });
+}
+
+// ── Heatmap ───────────────────────────────────────────────────────────────────
+
+function renderHeatmap() {
+  const container = document.getElementById("heatmap-container");
+  const subs = D.by_subscription.map(s => s.subscription);
+  const cats = D.by_category.map(c => c.category);
+  const hm = D.heatmap;
+
+  const SEV_BG = {
+    None: "rgba(255,255,255,0.03)",
+    Low: "rgba(91,163,201,0.18)",
+    Medium: "rgba(245,166,35,0.22)",
+    High: "rgba(255,107,53,0.25)",
+    Critical: "rgba(232,56,79,0.30)"
+  };
+
+  const cols = cats.length + 1;
+  let html = `<div class="heatmap-grid" style="grid-template-columns: 160px ${cats.map(() => '1fr').join(' ')}">`;
+
+  // Header row
+  html += `<div class="heatmap-header"></div>`;
+  cats.forEach(cat => {
+    html += `<div class="heatmap-header">${cat.substring(0,4).toUpperCase()}</div>`;
+  });
+
+  // Data rows
+  subs.forEach(sub => {
+    const shortName = sub.replace("Production - ", "Prod·").replace("Development - ", "Dev·").replace("Staging - ", "Stg·");
+    html += `<div class="heatmap-row-label" title="${sub}">${shortName}</div>`;
+    cats.forEach(cat => {
+      const cell = hm[sub]?.[cat] || { count: 0, dominant_severity: "None" };
+      const bg = SEV_BG[cell.dominant_severity] || SEV_BG.None;
+      const color = cell.dominant_severity === "None" ? "#4a6080" : SEV_COLORS[cell.dominant_severity];
+      html += `<div class="heatmap-cell" 
+        style="background:${bg};color:${color};border:1px solid ${color}33"
+        data-sub="${sub}" data-cat="${cat}" data-count="${cell.count}" data-sev="${cell.dominant_severity}"
+        onmouseenter="showTooltip(event, this)"
+        onmouseleave="hideTooltip()">${cell.count || "—"}</div>`;
+    });
+  });
+
+  html += `</div>`;
+
+  // Legend
+  html += `<div style="display:flex;gap:16px;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
+    <span style="font-size:11px;font-family:var(--font-mono);color:var(--text-muted)">Severity: </span>`;
+  Object.entries(SEV_BG).filter(([k]) => k !== "None").forEach(([sev, bg]) => {
+    html += `<div style="display:flex;align-items:center;gap:6px">
+      <div style="width:14px;height:14px;border-radius:2px;background:${bg};border:1px solid ${SEV_COLORS[sev]}55"></div>
+      <span style="font-size:11px;font-family:var(--font-mono);color:${SEV_COLORS[sev]}">${sev}</span>
+    </div>`;
+  });
+  html += `</div>`;
+
+  container.innerHTML = html;
+}
+
+// ── Tooltip ───────────────────────────────────────────────────────────────────
+
+const tooltip = document.getElementById("tooltip");
+
+function showTooltip(e, el) {
+  const sub = el.dataset.sub;
+  const cat = el.dataset.cat;
+  const count = el.dataset.count;
+  const sev = el.dataset.sev;
+  tooltip.innerHTML = `
+    <div class="tooltip-title">${sub.split(" - ").pop()}</div>
+    <div class="tooltip-row"><span>Category</span><span>${cat}</span></div>
+    <div class="tooltip-row"><span>Non-Compliant</span><span>${count}</span></div>
+    <div class="tooltip-row"><span>Dominant Severity</span><span style="color:${SEV_COLORS[sev]||'#8fa8c8'}">${sev}</span></div>`;
+  tooltip.style.left = (e.clientX + 12) + "px";
+  tooltip.style.top = (e.clientY - 10) + "px";
+  tooltip.classList.add("visible");
+}
+
+function hideTooltip() {
+  tooltip.classList.remove("visible");
+}
+
+document.addEventListener("mousemove", e => {
+  if (tooltip.classList.contains("visible")) {
+    tooltip.style.left = (e.clientX + 12) + "px";
+    tooltip.style.top = (e.clientY - 10) + "px";
+  }
+});
+
+// ── Remediation Table ─────────────────────────────────────────────────────────
+
+function renderRemTable() {
+  const tbody = document.getElementById("rem-tbody");
+  const filteredSevs = D.top_non_compliant_policies.filter(p => activeSevs.has(p.severity));
+
+  const sorted = [...filteredSevs].sort((a, b) => {
+    const fields = ["policy","severity","category","affected_resources","assigned_owner","remediation_due","days_overdue"];
+    let va = a[fields[sortCol]], vb = b[fields[sortCol]];
+    if (typeof va === "string") va = va.toLowerCase(), vb = vb.toLowerCase();
+    if (va < vb) return -sortDir;
+    if (va > vb) return sortDir;
+    return 0;
+  });
+
+  tbody.innerHTML = sorted.map(p => `
+    <tr>
+      <td style="color:var(--text-primary);max-width:260px">${p.policy}</td>
+      <td><span class="sev-badge ${p.severity}">${p.severity}</span></td>
+      <td>${p.category}</td>
+      <td style="font-family:var(--font-mono);color:var(--azure-bright)">${p.affected_resources}</td>
+      <td>${p.assigned_owner}</td>
+      <td style="font-family:var(--font-mono);font-size:11px">${p.remediation_due || "—"}</td>
+      <td>${p.days_overdue > 0 ? `<span class="overdue-badge">+${p.days_overdue}d</span>` : '<span style="color:var(--compliant);font-family:var(--font-mono);font-size:11px">On Track</span>'}</td>
+    </tr>`).join("");
+
+  document.querySelectorAll(".rem-table th").forEach((th, i) => {
+    th.className = i === sortCol ? (sortDir === 1 ? "sort-asc" : "sort-desc") : "";
+  });
+}
+
+function sortTable(col) {
+  if (sortCol === col) sortDir *= -1;
+  else { sortCol = col; sortDir = 1; }
+  renderRemTable();
+}
+
+// ── Aging Bars ────────────────────────────────────────────────────────────────
+
+function renderAging() {
+  const ag = D.remediation_aging;
+  const total = ag.on_track + ag["1_7_days"] + ag["8_30_days"] + ag["31_plus_days"];
+  const items = [
+    { label: "On Track", count: ag.on_track, color: "#00c389" },
+    { label: "1–7 Days OD", count: ag["1_7_days"], color: "#f5a623" },
+    { label: "8–30 Days OD", count: ag["8_30_days"], color: "#ff6b35" },
+    { label: "31+ Days OD", count: ag["31_plus_days"], color: "#e8384f" },
+  ];
+  document.getElementById("aging-bars").innerHTML = items.map(item => `
+    <div class="aging-row">
+      <div class="aging-label">${item.label}</div>
+      <div class="aging-bar">
+        <div class="aging-fill" style="width:${(item.count/total*100).toFixed(1)}%;background:${item.color}"></div>
+      </div>
+      <div class="aging-count" style="color:${item.color}">${item.count}</div>
+    </div>`).join("");
+}
+
+// ── Owner List ────────────────────────────────────────────────────────────────
+
+function renderOwners() {
+  const top = D.owner_accountability.slice(0, 6);
+  document.getElementById("owner-list").innerHTML = top.map(o => `
+    <div class="owner-row">
+      <div class="owner-name">${o.owner}</div>
+      <div class="owner-stat">${o.total_findings} findings</div>
+      <div class="owner-stat"><span>${o.overdue}</span> overdue</div>
+      <div class="owner-stat" style="color:var(--text-muted)">${o.avg_days_overdue}d avg</div>
+    </div>`).join("");
+}
+
+// ── Trend Chart ───────────────────────────────────────────────────────────────
+
+let trendChart;
+
+function renderTrend() {
+  const ctx = document.getElementById("trendChart").getContext("2d");
+  const trend = D.trend_90d;
+  const subs = D.by_subscription.map(s => s.subscription);
+  const subColors = ["#2899f5","#00c389","#f5a623","#e8384f","#a78bfa"];
+  const labels = trend.filter((_, i) => i % 7 === 0 || i === trend.length - 1).map(d => d.date);
+
+  if (trendChart) trendChart.destroy();
+
+  const datasets = subs.map((sub, i) => ({
+    label: sub.replace("Production - ", "Prod · ").replace("Development - ", "Dev · ").replace("Staging - ", "Stg · "),
+    data: trend.filter((_, idx) => idx % 7 === 0 || idx === trend.length - 1)
+               .map(d => d.subscriptions[sub] || null),
+    borderColor: subColors[i],
+    backgroundColor: "transparent",
+    borderWidth: 2,
+    pointRadius: 3,
+    pointHoverRadius: 5,
+    tension: 0.4,
+  }));
+
+  trendChart = new Chart(ctx, {
+    type: "line",
+    data: { labels, datasets },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        x: { grid: { color: "#1e2d47" }, ticks: { font: { size: 10 } } },
+        y: { min: 55, max: 100, grid: { color: "#1e2d47" },
+          ticks: { callback: v => v + "%" } }
+      },
+      plugins: {
+        legend: {
+          position: "bottom",
+          labels: { boxWidth: 16, padding: 12, font: { size: 11 } }
+        },
+        tooltip: {
+          callbacks: {
+            label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)}%`
+          }
+        }
+      }
+    }
+  });
+}
+
+// ── Severity + State Charts ───────────────────────────────────────────────────
+
+let severityChart, stateChart;
+
+function renderSeverityChart() {
+  const ctx = document.getElementById("severityChart").getContext("2d");
+  const sd = D.severity_distribution;
+  if (severityChart) severityChart.destroy();
+  severityChart = new Chart(ctx, {
+    type: "bar",
+    data: {
+      labels: severities,
+      datasets: [{
+        data: severities.map(s => sd[s]),
+        backgroundColor: severities.map(s => SEV_COLORS[s] + "bb"),
+        borderColor: severities.map(s => SEV_COLORS[s]),
+        borderWidth: 1, borderRadius: 4,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      scales: {
+        x: { grid: { display: false } },
+        y: { grid: { color: "#1e2d47" } }
+      },
+      plugins: { legend: { display: false } }
+    }
+  });
+}
+
+function renderStateChart() {
+  const ctx = document.getElementById("stateChart").getContext("2d");
+  const k = D.kpis;
+  if (stateChart) stateChart.destroy();
+  stateChart = new Chart(ctx, {
+    type: "doughnut",
+    data: {
+      labels: ["Compliant", "Non-Compliant", "Exempt"],
+      datasets: [{
+        data: [k.total_compliant, k.total_non_compliant, k.total_exempt],
+        backgroundColor: ["#00c38966","#e8384f66","#5ba3c966"],
+        borderColor: ["#00c389","#e8384f","#5ba3c9"],
+        borderWidth: 2,
+        hoverOffset: 6,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      cutout: "65%",
+      plugins: {
+        legend: { position: "right", labels: { padding: 14, font: { size: 12 } } }
+      }
+    }
+  });
+}
+
+// ── Master Update ─────────────────────────────────────────────────────────────
+
+function updateAll() {
+  renderSubBars();
+  renderRemTable();
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+
+renderKPIs();
+renderSubBars();
+renderCategoryChart();
+renderFrameworkChart();
+renderHeatmap();
+renderRemTable();
+renderAging();
+renderOwners();
+renderTrend();
+renderSeverityChart();
+renderStateChart();
+</script>
+</body>
+</html>.gauge-label {
+  font-size: 11px; font-family: var(--font-mono);
+  color: var(--text-muted); text-transform: uppercase;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,120,212,0.08) 0%, transparent 70%);
+  content: '';
+  position: absolute;
+  top: -40px; left: 50%; transform: translateX(-50%);
+}
+
+.kpi-gauge::before {
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+
